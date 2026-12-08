@@ -1,1 +1,92 @@
-<p>hacker-form works!</p>
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h2 class="h5 mb-0">
+            <i class="bi bi-search me-2" aria-hidden="true"></i>
+            Recherche d'une adresse IP
+        </h2>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="save()">
+            <!-- Adresse IP -->
+            <div class="mb-3">
+                <label for="ip" class="form-label">
+                    Adresse IP
+                </label>
+                <div class="input-group">
+                    <input type="text" id="ip" class="form-control" formControlName="ip" placeholder="Exemple : 8.8.8.8"
+                        [readOnly]="loading()" [class.is-invalid]="
+form.controls.ip.invalid &&
+form.controls.ip.touched
+" (input)="onIpChanged()">
+                    <button type="button" class="btn btn-primary" [disabled]="
+form.controls.ip.invalid ||
+loading()
+" (click)="lookup()">
+                        @if (loading()) {
+                        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                        Recherche...
+                        } @else {
+                        <i class="bi bi-search me-2" aria-hidden="true"></i>
+                        Rechercher
+                        }
+                    </button>
+                </div>
+                @if (form.controls.ip.invalid &&
+                form.controls.ip.touched) {
+                <div class="text-danger small mt-1">
+                    @if (form.controls.ip.hasError('required')) {
+                    L'adresse IP est obligatoire.
+                    }
+                    @if (form.controls.ip.hasError('pattern')) {
+                    L'adresse IPv4 est invalide.
+                    }
+                </div>
+                }
+            </div>
+            <!-- Message d'erreur -->
+            @if (errorMessage()) {
+            <div class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                {{ errorMessage() }}
+            </div>
+            }
+            <!-- Informations géographiques -->
+            <div class="mb-3">
+                <label for="countryName" class="form-label">
+                    Pays
+                </label>
+                <input type="text" id="countryName" class="form-control" formControlName="countryName" readonly>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="regionName" class="form-label">
+                        Région
+                    </label>
+                    <input type="text" id="regionName" class="form-control" formControlName="regionName" readonly>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="city" class="form-label">
+                        Ville
+                    </label>
+                    <input type="text" id="city" class="form-control" formControlName="city" readonly>
+                </div>
+            </div>
+            <hr>
+            <!-- Actions du formulaire -->
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-outline-secondary" [disabled]="loading()" (click)="reset()">
+                    <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>
+                    Réinitialiser
+                </button>
+                <button type="submit" class="btn btn-success" [disabled]="
+form.invalid ||
+!lookupCompleted() ||
+loading()
+">
+                    <i class="bi bi-floppy me-2" aria-hidden="true"></i>
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
